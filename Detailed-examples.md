@@ -41,6 +41,7 @@ av.ToFile($"TestMultiFile{size}.png");
 ## Single-coloured
 In addition to colours, you can also add images!
 You can add as many images as you want as extra arguments. For example: `RandomImageLayer exampleLayer = new(0, 0, "image0.png", "image1.png", "image2.png")`
+Images from these arguments will be randomly selected from in each generation.
 ```cs
 using BasicAvatarGenerator;
 
