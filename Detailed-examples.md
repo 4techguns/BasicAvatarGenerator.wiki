@@ -1,6 +1,5 @@
 Here you can find detailed examples for the library.
-# Examples
-Generate a solid, random colour.
+# Random colour generation
 ```cs
 using BasicAvatarGenerator;
 
@@ -17,6 +16,7 @@ myAvatar.FullGenerate("MyAvatar.png"); // You can also do myAvatar.Draw(); and m
 If you want to generate a solid colour, you can also use `StaticColourLayer colour = new(x, y, width, height, Color.Cyan);`. (NOTE: the Color class requires installing the ImageSharp library.)
 
 You can generate as many colours as you'd like!
+# Stack of colours
 
 ```cs
 using BasicAvatarGenerator;
