@@ -38,8 +38,9 @@ av.ToFile($"TestMultiFile{size}.png");
 
 # Using images
 
+## Single-coloured
 In addition to colours, you can also add images!
-
+You can add as many images as you want as extra arguments. For example: `RandomImageLayer exampleLayer = new(0, 0, "image0.png", "image1.png", "image2.png")`
 ```cs
 using BasicAvatarGenerator;
 
@@ -49,4 +50,21 @@ Avatar av = new(512, 512, l, l2);
 
 av.FullGenerate("avatar.png");
 ```
-![test](https://user-images.githubusercontent.com/42378704/158401747-ea9b082e-98d4-45a3-8780-a16c188c0472.png)
+![Example](https://user-images.githubusercontent.com/42378704/158401747-ea9b082e-98d4-45a3-8780-a16c188c0472.png)
+
+## Stacking colours
+```cs
+using BasicAvatarGenerator;
+
+RandomImageLayer py = new(0, 0, "py_template.png");
+RandomColourLayer l = new(0, 0, 512, 512);
+RandomColourLayer l2 = new(64, 0, 512, 512);
+RandomColourLayer l3 = new(128, 0, 512, 512);
+RandomColourLayer l4 = new(192, 0, 512, 512);
+RandomColourLayer l5 = new(256, 0, 512, 512);
+RandomColourLayer l6 = new(448, 0, 512, 512);
+Avatar av = new(512, 512, l, l2, l3, l4, l5, l6, py);
+
+av.FullGenerate("stacks.png");
+```
+![Example](https://user-images.githubusercontent.com/42378704/158406888-49cdf5db-ca89-4937-b3a7-6ad0b7983d52.png)
