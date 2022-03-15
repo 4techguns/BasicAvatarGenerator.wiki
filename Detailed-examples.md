@@ -52,7 +52,7 @@ av.FullGenerate("avatar.png");
 ```
 ![Example](https://user-images.githubusercontent.com/42378704/158401747-ea9b082e-98d4-45a3-8780-a16c188c0472.png)
 
-## Stacking colours
+## Stacking colours behind images
 ```cs
 using BasicAvatarGenerator;
 
@@ -68,3 +68,18 @@ Avatar av = new(512, 512, l, l2, l3, l4, l5, l6, py);
 av.FullGenerate("stacks.png");
 ```
 ![Example](https://user-images.githubusercontent.com/42378704/158406888-49cdf5db-ca89-4937-b3a7-6ad0b7983d52.png)
+
+## Stacking images
+
+```cs
+using BasicAvatarGenerator;
+
+RandomImageLayer py = new(-100, 0, "py_template.png");
+RandomImageLayer py2 = new(0, 0, "py_template.png");
+RandomImageLayer py3 = new(100, 0, "py_template.png");
+Avatar av = new(512, 512, py, py2, py3);
+
+av.FullGenerate("imageStackTest.png");
+```
+![Example](https://user-images.githubusercontent.com/42378704/158408551-11740fe2-e7fd-4eec-9e27-88ad328d1017.png)
+
