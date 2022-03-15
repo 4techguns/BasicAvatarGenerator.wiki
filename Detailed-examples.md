@@ -35,3 +35,18 @@ av.Draw();
 av.ToFile($"TestMultiFile{size}.png");
 ```
 ![TestMultiFile256](https://user-images.githubusercontent.com/42378704/158366408-e3f13de6-ab89-425a-b91d-90f0552b134b.png)
+
+# Using images
+
+In addition to colours, you can also add images!
+
+```cs
+using BasicAvatarGenerator;
+
+RandomImageLayer l2 = new(0, 0, "py_template.png");
+RandomColourLayer l = new(0, 0, 512, 512);
+Avatar av = new(512, 512, l, l2);
+
+av.FullGenerate("avatar.png");
+```
+![test](https://user-images.githubusercontent.com/42378704/158401747-ea9b082e-98d4-45a3-8780-a16c188c0472.png)
