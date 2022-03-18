@@ -84,3 +84,32 @@ av.FullGenerate("imageStackTest.png");
 ```
 ![Example](https://user-images.githubusercontent.com/42378704/158408551-11740fe2-e7fd-4eec-9e27-88ad328d1017.png)
 
+
+# Font rendering
+(Copied from a unit test at [BasicAvatarGenerator.Tests](https://github.com/4techguns/BasicAvatarGenerator/tree/master/BasicAvatarGenerator.Tests))
+```cs
+using SixLabors.Fonts;
+using SixLabors.ImageSharp;
+using BasicAvatarGenerator;
+
+FontCollection collection = new();
+FontFamily family = collection.Add("Fonts/PermanentMarker-Regular.ttf");
+Font font = family.CreateFont(24, FontStyle.Italic);
+            
+Avatar av = new(512, 512);
+DebugInfo dbg = av.GetDebugInfo();
+
+av.AddLayer(new TextLayer(0, 0, font, 
+         $"Hello world!" +
+         $"\n-- DEBUG INFO --" +
+         $"\nBasicAvatarGenerator v{dbg.debugVersion}" +
+         $"\nSize: {dbg.imageWidth}x{dbg.imageHeight}" +
+         $"\nLayers (before rendering this text): {dbg.layers.Count}", 
+         Color.White)
+);
+
+av.FullGenerate("TextTest.png");
+```
+Output:
+![TextTest](https://user-images.githubusercontent.com/42378704/159082818-0c535504-3ed1-4aeb-93bf-b756e118474e.png)
+
